@@ -1,13 +1,26 @@
 version: 2
+
+multi-ecosystem-groups:
+  app-dependencies:
+    schedule:
+      interval: weekly
+
 updates:
   - package-ecosystem: npm
     directory: /
-    schedule:
-      interval: weekly
+    patterns: ["*"]
+    multi-ecosystem-group: app-dependencies
+
+  - package-ecosystem: docker-compose
+    directory: /
+    patterns: ["playwright"]
+    multi-ecosystem-group: app-dependencies
+
   - package-ecosystem: docker
     directory: /
     schedule:
       interval: weekly
+
   - package-ecosystem: github-actions
     directory: /
     schedule:
